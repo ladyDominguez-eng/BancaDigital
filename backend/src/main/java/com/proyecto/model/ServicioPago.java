@@ -1,12 +1,13 @@
+
 package com.proyecto.model;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+
 /**
- * Servicios que el cliente puede pagar (RF: pagar servicios).
- *
- * PROBLEMA: escribir "LUZ", "AGUA"... como texto suelto en varios lugares
- *           permite errores de escritura que nadie detecta al compilar.
- * SOLUCIÓN: una enumeración; el código del servicio solo puede ser uno de
- *           estos valores, y agregar uno nuevo es una sola línea.
+ * Servicios que el cliente puede pagar.
+ * Centraliza los códigos y nombres para evitar duplicaciones.
  */
 public enum ServicioPago {
 
@@ -25,15 +26,39 @@ public enum ServicioPago {
         return nombre;
     }
 
-    /** Convierte el texto recibido del frontend; si no existe, error 400. */
+    /**
+     * Convierte el código recibido desde el frontend
+     * en un servicio válido.
+     */
     public static ServicioPago desde(String codigo) {
-        if (codigo != null) {
-            for (ServicioPago s : values()) {
-                if (s.name().equalsIgnoreCase(codigo.trim())) {
-                    return s;
-                }
+
+        if (codigo == null || codigo.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "El servicio indicado no existe."
+            );
+        }
+
+        for (ServicioPago servicio : values()) {
+            if (servicio.name().equalsIgnoreCase(codigo.trim())) {
+                return servicio;
             }
         }
-        throw new IllegalArgumentException("El servicio indicado no existe.");
+
+        throw new IllegalArgumentException(
+                "El servicio indicado no existe."
+        );
+    }
+
+    /**
+     * Devuelve los servicios disponibles para el frontend.
+     */
+    public static List<Map<String, String>> listarParaSeleccion() {
+
+        return Arrays.stream(values())
+                .map(servicio -> Map.of(
+                        "codigo", servicio.name(),
+                        "nombre", servicio.getNombre()
+                ))
+                .toList();
     }
 }

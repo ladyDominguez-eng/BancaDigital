@@ -71,7 +71,6 @@ public class UsuarioController {
         return registroClienteService.registrar(sesion.usuarioId(), datos);
     }
 
-    // Cambia el rol de un usuario del personal. Ejemplo del JSON: { "rol": "CAJERO" }
     @PutMapping("/{id}/rol")
     public Usuario cambiarRol(
         @RequestAttribute(AuthInterceptor.ATRIBUTO_SESION) Sesion sesion,
@@ -87,7 +86,6 @@ public class UsuarioController {
         @RequestBody Map<String, Boolean> datos // Recibe el nuevo estado (activo/inactivo) en formato JSON
     ) {
         // Llama al servicio para cambiar el estado del usuario según el ID
-        // Ejemplo del JSON recibido: { "activo": true }
         return usuarioService.cambiarEstado(
             id,
             datos.get("activo")

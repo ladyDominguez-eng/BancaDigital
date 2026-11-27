@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * Exporta a CSV. El separador es configurable, así la variante para Excel
- * (punto y coma) reutiliza todo el código en vez de copiarlo.
+* puede usar ; y la variante para LibreOffice puede usar ,.
  */
 public class ExportadorCsv implements ExportadorTransacciones {
 
@@ -34,7 +34,7 @@ public class ExportadorCsv implements ExportadorTransacciones {
     public byte[] exportar(List<TransaccionVista> transacciones) {
         StringBuilder sb = new StringBuilder();
         if (conBom) {
-            sb.append('﻿');
+            sb.append('?');
         }
         fila(sb, "id", "tipo", "monto", "fecha", "cuenta_origen", "cuenta_destino", "comprobante");
         for (TransaccionVista t : transacciones) {

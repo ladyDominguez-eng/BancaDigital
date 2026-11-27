@@ -1,10 +1,14 @@
 package com.proyecto.controller;
 
+import com.proyecto.model.HistorialCliente;
 import com.proyecto.model.ObservacionRequest;
+import com.proyecto.model.SolicitudCredito;
 import com.proyecto.seguridad.AuthInterceptor;
 import com.proyecto.seguridad.Sesion;
 import com.proyecto.service.CreditoService;
 import java.sql.SQLException;
+import java.util.List;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,50 +28,51 @@ public class AsesorController {
     }
 
     @GetMapping("/solicitudes")
-    public ResponseEntity<?> listar(@RequestParam(required = false) String estado) throws SQLException {
-        return ResponseEntity.ok(creditos.listar(estado));
-    }
+public ResponseEntity<List<SolicitudCredito>> listar(
+        @RequestParam(required = false) String estado) throws SQLException {
+    return ResponseEntity.ok(creditos.listar(estado));
+}
 
     @GetMapping("/solicitudes/{id}")
-    public ResponseEntity<?> detalle(@PathVariable int id) throws SQLException {
-        return ResponseEntity.ok(creditos.detalle(id));
-    }
+public ResponseEntity<SolicitudCredito> detalle(@PathVariable int id) throws SQLException {
+    return ResponseEntity.ok(creditos.detalle(id));
+}
 
-    @PostMapping("/solicitudes/{id}/evaluar")
-    public ResponseEntity<?> evaluar(
-            @RequestAttribute(AuthInterceptor.ATRIBUTO_SESION) Sesion sesion,
-            @PathVariable int id) throws SQLException {
-        return ResponseEntity.ok(creditos.evaluar(sesion.usuarioId(), id));
-    }
+@PostMapping("/solicitudes/{id}/evaluar")
+public ResponseEntity<SolicitudCredito> evaluar(
+        @RequestAttribute(AuthInterceptor.ATRIBUTO_SESION) Sesion sesion,
+        @PathVariable int id) throws SQLException {
+    return ResponseEntity.ok(creditos.evaluar(sesion.usuarioId(), id));
+}
 
-    @PostMapping("/solicitudes/{id}/aprobar")
-    public ResponseEntity<?> aprobar(
-            @RequestAttribute(AuthInterceptor.ATRIBUTO_SESION) Sesion sesion,
-            @PathVariable int id,
-            @RequestBody(required = false) ObservacionRequest body) throws SQLException {
-        return ResponseEntity.ok(creditos.aprobar(sesion.usuarioId(), id, texto(body)));
-    }
+@PostMapping("/solicitudes/{id}/aprobar")
+public ResponseEntity<SolicitudCredito> aprobar(
+        @RequestAttribute(AuthInterceptor.ATRIBUTO_SESION) Sesion sesion,
+        @PathVariable int id,
+        @RequestBody(required = false) ObservacionRequest body) throws SQLException {
+    return ResponseEntity.ok(creditos.aprobar(sesion.usuarioId(), id, texto(body)));
+}
 
-    @PostMapping("/solicitudes/{id}/rechazar")
-    public ResponseEntity<?> rechazar(
-            @RequestAttribute(AuthInterceptor.ATRIBUTO_SESION) Sesion sesion,
-            @PathVariable int id,
-            @RequestBody(required = false) ObservacionRequest body) throws SQLException {
-        return ResponseEntity.ok(creditos.rechazar(sesion.usuarioId(), id, texto(body)));
-    }
+@PostMapping("/solicitudes/{id}/rechazar")
+public ResponseEntity<SolicitudCredito> rechazar(
+        @RequestAttribute(AuthInterceptor.ATRIBUTO_SESION) Sesion sesion,
+        @PathVariable int id,
+        @RequestBody(required = false) ObservacionRequest body) throws SQLException {
+    return ResponseEntity.ok(creditos.rechazar(sesion.usuarioId(), id, texto(body)));
+}
 
-    @PostMapping("/solicitudes/{id}/observaciones")
-    public ResponseEntity<?> observar(
-            @RequestAttribute(AuthInterceptor.ATRIBUTO_SESION) Sesion sesion,
-            @PathVariable int id,
-            @RequestBody ObservacionRequest body) throws SQLException {
-        return ResponseEntity.ok(creditos.registrarObservacion(sesion.usuarioId(), id, body.observaciones()));
-    }
+@PostMapping("/solicitudes/{id}/observaciones")
+public ResponseEntity<SolicitudCredito> observar(
+        @RequestAttribute(AuthInterceptor.ATRIBUTO_SESION) Sesion sesion,
+        @PathVariable int id,
+        @RequestBody ObservacionRequest body) throws SQLException {
+    return ResponseEntity.ok(creditos.registrarObservacion(sesion.usuarioId(), id, body.observaciones()));
+}
 
-    @GetMapping("/clientes/{clienteId}/historial")
-    public ResponseEntity<?> historial(@PathVariable int clienteId) throws SQLException {
-        return ResponseEntity.ok(creditos.historial(clienteId));
-    }
+@GetMapping("/clientes/{clienteId}/historial")
+public ResponseEntity<HistorialCliente> historial(@PathVariable int clienteId) throws SQLException {
+    return ResponseEntity.ok(creditos.historial(clienteId));
+}
 
     private String texto(ObservacionRequest body) {
         return body == null ? null : body.observaciones();

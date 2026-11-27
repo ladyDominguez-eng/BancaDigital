@@ -20,6 +20,9 @@ import java.util.Comparator;
 import java.util.List;
 import org.springframework.stereotype.Service;
 
+import java.time.ZoneId;
+
+
 /**
  * Funciones del auditor: revisar transacciones (RF-12), reporte de riesgo y
  * exportar información (RF-15). La bitácora de accesos ya la sirve
@@ -31,7 +34,7 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class AuditorService {
-
+    private static final ZoneId ZONA = ZoneId.of("America/Lima");
     // Umbrales configurables por el administrador (RF-03), con valor por defecto
     static final String PARAM_UMBRAL_MONTO = "UMBRAL_RIESGO_MONTO";
     static final BigDecimal UMBRAL_MONTO_POR_DEFECTO = new BigDecimal("3000.00");
@@ -79,12 +82,11 @@ public class AuditorService {
         auditoria.publicar(new EventoAuditoria(auditorId,
                 "EXPORTO_TRANSACCIONES " + exportador.formato() + " (" + lista.size() + ")"));
 
-        return new ArchivoExportado(
-                "transacciones-" + LocalDate.now() + "." + exportador.extension(),
-                exportador.tipoContenido(),
-                exportador.exportar(lista));
+       return new ArchivoExportado(
+        "transacciones-" + LocalDate.now(ZONA) + "." + exportador.extension(),
+        exportador.tipoContenido(),
+        exportador.exportar(lista));
     }
-
     // Las reglas se arman con los umbrales vigentes; para agregar una regla nueva se añade aquí
     private List<ReglaRiesgo> reglasVigentes() throws SQLException {
         BigDecimal umbral = parametros.obtenerNumero(PARAM_UMBRAL_MONTO, UMBRAL_MONTO_POR_DEFECTO);

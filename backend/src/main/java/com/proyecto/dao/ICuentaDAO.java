@@ -1,8 +1,6 @@
 package com.proyecto.dao;
 
 import com.proyecto.model.Cuenta;
-
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
 

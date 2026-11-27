@@ -22,7 +22,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 public class AuthInterceptor implements HandlerInterceptor {
 
     public static final String ATRIBUTO_SESION = "sesion";
-
+ 
     private final GestorSesiones sesiones;
 
     public AuthInterceptor(GestorSesiones sesiones) {

@@ -123,9 +123,7 @@ public class UsuarioService {
      *           contraseña (incluso vacíos), un usuario repetido terminaba
      *           en error 500 y se podía crear un usuario CLIENTE sin
      *           cliente ni cuenta, que entraba al sistema y no veía nada.
-     * SOLUCIÓN: se valida todo aquí (GRASP Experto: el servicio conoce las
-     *           reglas) y los clientes se dan de alta con RegistroClienteService,
-     *           que crea usuario, cliente y cuenta juntos.
+     *           SOLUCIÓN: se validan los datos y se lanza IllegalArgumentException
      *
      * @param actorId administrador que realiza la acción (para la auditoría)
      */

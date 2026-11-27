@@ -44,7 +44,7 @@ public class SistemaFacade {
     private final CreditoService creditoService;
 
     public SistemaFacade(ClienteService clienteService,
-            TransferenciaService transferenciaService,
+            TransferenciaService transferenciaService, 
             CreditoService creditoService,
             AuditoriaPublisher auditoria) {
         this.clienteService = clienteService;
@@ -60,7 +60,7 @@ public class SistemaFacade {
 
     public List<SolicitudCredito> misSolicitudes(Sesion sesion) throws SQLException {
         return creditoService.misSolicitudes(sesion.usuarioId());
-    }
+    }   
 
     public List<Cuenta> misCuentas(Sesion sesion) throws SQLException {
         return clienteService.misCuentas(sesion.usuarioId());

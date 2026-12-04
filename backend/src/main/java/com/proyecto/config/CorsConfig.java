@@ -1,8 +1,11 @@
+/*
+ * QUÉ HACE: Define qué páginas web pueden llamar a la API (localhost:4200 y el frontend en Render).
+ */
 package com.proyecto.config;
 
-import org.springframework.context.annotation.Configuration;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.context.annotation.Configuration; // Spring: clase de configuración
+import org.springframework.web.servlet.config.annotation.CorsRegistry; // Spring MVC: reglas CORS
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer; // Spring MVC: personaliza la configuración web
 
 /**
  * Configuración única de CORS para toda la API.

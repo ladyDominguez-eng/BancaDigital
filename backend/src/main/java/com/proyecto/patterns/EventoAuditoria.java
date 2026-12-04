@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Mensaje que se publica: quién hizo la acción y cuál fue.
+ * PATRÓN: Observer
+ * PARA QUÉ SIRVE: transportar la información del suceso.
+ */
 package com.proyecto.patterns;
 
 public class EventoAuditoria {

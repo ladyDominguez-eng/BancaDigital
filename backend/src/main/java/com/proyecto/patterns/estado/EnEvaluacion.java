@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Solicitud en revisión: se puede aprobar o rechazar.
+ * PATRÓN: State
+ * PARA QUÉ SIRVE: encapsular las reglas de este estado.
+ */
 package com.proyecto.patterns.estado;
 
 /** Un asesor la está revisando: puede aprobarla o rechazarla. */

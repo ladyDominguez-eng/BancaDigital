@@ -1,6 +1,11 @@
+/*
+ * QUÉ HACE: Datos que llegan para registrar un cliente.
+ * PATRÓN: DTO (objeto de transferencia)
+ * PARA QUÉ SIRVE: define exactamente qué datos viajan en el JSON.
+ */
 package com.proyecto.model;
 
-import java.math.BigDecimal;
+import java.math.BigDecimal; // números decimales exactos para dinero
 
 /**
  * Datos que envía el Administrador para dar de alta a un cliente nuevo:

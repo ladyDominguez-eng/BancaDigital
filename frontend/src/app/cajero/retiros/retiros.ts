@@ -1,5 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+/*
+ * QUÉ HACE: Formulario de retiros.
+ * PATRÓN: Componente (Angular)
+ * PARA QUÉ SIRVE: agrupar lógica (.ts) y vista (.html) de una pantalla.
+ */
+import { Component, inject, signal } from '@angular/core'; // Angular core: Component = declara un componente; inject = inyección de dependencias; signal = valor que actualiza la pantalla al cambiar
+import { FormsModule } from '@angular/forms'; // Angular Forms: FormsModule = formularios y [(ngModel)]
 import { CajeroService } from '../../services/cajero';
 
 /** RF-09: el cajero registra retiros. El saldo y el límite los valida el backend. */

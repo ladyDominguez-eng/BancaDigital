@@ -1,3 +1,6 @@
+/*
+ * QUÉ HACE: Constantes de los tipos de transacción.
+ */
 package com.proyecto.model;
 
 /**

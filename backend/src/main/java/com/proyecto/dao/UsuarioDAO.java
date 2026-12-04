@@ -1,13 +1,18 @@
+/*
+ * QUÉ HACE: SQL de la tabla usuario.
+ * PATRÓN: DAO (Data Access Object)
+ * PARA QUÉ SIRVE: separa el SQL del resto, así se puede cambiar la base sin tocar las reglas.
+ */
 package com.proyecto.dao;
 
 import com.proyecto.model.Usuario;
 import com.proyecto.util.AccesoDatosException;
 import com.proyecto.util.ConexionBD;
-import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
+import java.sql.*; // JDBC: conectar y ejecutar SQL
+import java.util.ArrayList; // lista que puede crecer
+import java.util.List; // lista de elementos
 
-import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Repository; // Spring: marca la capa de datos
 
 /**
  * DAO de Usuario (JDBC con PreparedStatement).
@@ -79,6 +84,7 @@ public class UsuarioDAO implements IUsuarioDAO {
     }
 
     @Override
+    // SELECT de todos los usuarios; cada fila se convierte en un objeto
     public List<Usuario> listarTodos() {
         Connection con = ConexionBD.getInstancia().getConexion();
         List<Usuario> lista = new ArrayList<>();

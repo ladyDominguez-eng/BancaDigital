@@ -1,6 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+/*
+ * QUÉ HACE: Consulta e impresión de comprobantes.
+ * PATRÓN: Componente (Angular)
+ * PARA QUÉ SIRVE: agrupar lógica (.ts) y vista (.html) de una pantalla.
+ */
+import { Component, inject, signal } from '@angular/core'; // Angular core: Component = declara un componente; inject = inyección de dependencias; signal = valor que actualiza la pantalla al cambiar
+import { DatePipe, DecimalPipe } from '@angular/common'; // Angular Common: DatePipe = formatea fechas; DecimalPipe = formatea números y montos
+import { FormsModule } from '@angular/forms'; // Angular Forms: FormsModule = formularios y [(ngModel)]
 import { CajeroService } from '../../services/cajero';
 import { Transaccion } from '../../services/cliente';
 

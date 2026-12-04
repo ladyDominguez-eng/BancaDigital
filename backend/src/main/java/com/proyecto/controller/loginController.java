@@ -1,16 +1,21 @@
+/*
+ * QUÉ HACE: API de inicio y cierre de sesión: POST /api/login y POST /api/logout.
+ * PATRÓN: Controlador (GRASP / MVC)
+ * PARA QUÉ SIRVE: recibe la petición HTTP y delega, así la lógica no queda mezclada con la web.
+ */
 package com.proyecto.controller;
 
-import jakarta.servlet.http.HttpServletRequest;
-import java.util.Map;
+import jakarta.servlet.http.HttpServletRequest; // petición HTTP que llega
+import java.util.Map; // pares clave-valor
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.slf4j.Logger; // SLF4J: escribe mensajes en el log
+import org.slf4j.LoggerFactory; // SLF4J: crea el logger
+import org.springframework.http.HttpStatus; // Spring Web: códigos HTTP
+import org.springframework.http.ResponseEntity; // Spring Web: respuesta con código HTTP y datos
+import org.springframework.web.bind.annotation.PostMapping; // Spring Web: atiende POST (crear/enviar)
+import org.springframework.web.bind.annotation.RequestBody; // Spring Web: lee el JSON recibido
+import org.springframework.web.bind.annotation.RequestMapping; // Spring Web: ruta base
+import org.springframework.web.bind.annotation.RestController; // Spring Web: la clase responde JSON
 
 import com.proyecto.model.Usuario;
 import com.proyecto.model.UsuarioRequest;
@@ -39,12 +44,14 @@ public class LoginController {
         this.usuarioService = usuarioService;
     }
 
+    // LOGIN: 1) recibe el JSON, 2) pide al servicio validar, 3) responde 401 o crea el token
     @PostMapping("/login")
     public ResponseEntity<Map<String, Object>> login(
             @RequestBody UsuarioRequest request) {
 
         log.info("Intento de inicio de sesión del usuario {}", request.getUsername());
 
+        // Delega en la capa de negocio: el controlador no valida contraseñas
         Usuario usuario = usuarioService.autenticar(
                 request.getUsername(),
                 request.getPassword(),
@@ -59,6 +66,7 @@ public class LoginController {
                     ));
         }
 
+        // Credenciales correctas: se crea la sesión y su token
         String token = GestorSesiones.getInstancia().crear(
                 new Sesion(
                         usuario.getId(),
@@ -75,6 +83,7 @@ public class LoginController {
         ));
     }
 
+    // LOGOUT: borra el token para que ya no sirva
     @PostMapping("/logout")
     public ResponseEntity<Map<String, Boolean>> logout(HttpServletRequest req) {
 

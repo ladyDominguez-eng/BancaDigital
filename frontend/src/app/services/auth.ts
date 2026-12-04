@@ -1,7 +1,12 @@
-import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
-import { Observable, tap } from 'rxjs';
+/*
+ * QUÉ HACE: Inicia y cierra sesión, y guarda token, rol y usuario en sessionStorage.
+ * PATRÓN: Servicio + Inyección de dependencias
+ * PARA QUÉ SIRVE: concentrar las llamadas HTTP y reutilizarlas desde los componentes.
+ */
+import { Injectable, inject } from '@angular/core'; // Angular core: Injectable = declara un servicio; inject = inyección de dependencias
+import { HttpClient } from '@angular/common/http'; // Angular HTTP: HttpClient = hace peticiones HTTP
+import { Router } from '@angular/router'; // Angular Router: Router = navega entre pantallas
+import { Observable, tap } from 'rxjs'; // RxJS: Observable = respuesta que llega después; tap = hace algo extra sin cambiar la respuesta
 import { API_URL } from '../config';
 
 export interface RespuestaLogin {

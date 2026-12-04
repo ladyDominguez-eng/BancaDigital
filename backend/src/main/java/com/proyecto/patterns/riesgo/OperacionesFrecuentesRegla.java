@@ -1,11 +1,16 @@
+/*
+ * QUÉ HACE: Regla que marca cuentas con demasiadas salidas de dinero en un día.
+ * PATRÓN: Strategy
+ * PARA QUÉ SIRVE: ser una de las reglas intercambiables.
+ */
 package com.proyecto.patterns.riesgo;
 
 import com.proyecto.model.TransaccionVista;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.time.LocalDate; // fechas sin hora
+import java.util.ArrayList; // lista que puede crecer
+import java.util.LinkedHashMap; // mapa que conserva el orden
+import java.util.List; // lista de elementos
+import java.util.Map; // pares clave-valor
 
 /**
  * Marca las cuentas que hacen salir dinero (retiro, transferencia o pago)

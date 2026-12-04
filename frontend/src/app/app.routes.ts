@@ -1,4 +1,9 @@
-import { Routes } from '@angular/router';
+/*
+ * QUÉ HACE: Mapa de direcciones: qué pantalla se muestra en cada URL y qué rol puede entrar.
+ * PATRÓN: Enrutamiento con guards
+ * PARA QUÉ SIRVE: navegar sin recargar y proteger cada panel.
+ */
+import { Routes } from '@angular/router'; // Angular Router: Routes = tipo de la lista de rutas
 
 import { rolGuard } from './rol.guard';
 import { PanelRol } from './shared/panel-rol/panel-rol';

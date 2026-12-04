@@ -1,5 +1,10 @@
-import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+/*
+ * QUÉ HACE: Marco común (menú lateral y contenido) de los cinco roles.
+ * PATRÓN: Componente reutilizable
+ * PARA QUÉ SIRVE: tener un solo menú que cambia según la ruta.
+ */
+import { Component, inject } from '@angular/core'; // Angular core: Component = declara un componente; inject = inyección de dependencias
+import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router'; // Angular Router: ActivatedRoute = datos de la ruta actual; RouterLink = enlaces sin recargar; RouterLinkActive = resalta el enlace activo; RouterOutlet = lugar donde se pinta la ruta
 import { AuthService } from '../../services/auth';
 
 interface Enlace { ruta: string; texto: string; }

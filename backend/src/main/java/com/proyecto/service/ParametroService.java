@@ -1,14 +1,19 @@
+/*
+ * QUÉ HACE: Lee, valida y actualiza los parámetros configurables (límites, tasa, umbrales).
+ * PATRÓN: Capa de servicio
+ * PARA QUÉ SIRVE: concentra las reglas del banco en un solo lugar reutilizable.
+ */
 package com.proyecto.service;
 
 import com.proyecto.dao.IParametroDAO;
 import com.proyecto.dao.factory.DAOFactory;
 import com.proyecto.model.Parametro;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired; // Spring: inyecta dependencias automáticamente
+import org.springframework.stereotype.Service; // Spring: marca la capa de lógica de negocio
 
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.List;
+import java.math.BigDecimal; // números decimales exactos para dinero
+import java.sql.SQLException; // error que lanza la base de datos
+import java.util.List; // lista de elementos
 
 @Service
 public class ParametroService {

@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Reglas del cajero: límites de depósito y retiro, cuenta activa y saldo suficiente.
+ * PATRÓN: Capa de servicio
+ * PARA QUÉ SIRVE: concentra las reglas del banco en un solo lugar reutilizable.
+ */
 package com.proyecto.service;
 
 import com.proyecto.dao.ICuentaDAO;
@@ -7,11 +12,11 @@ import com.proyecto.model.TransaccionVista;
 import com.proyecto.patterns.AuditoriaPublisher;
 import com.proyecto.patterns.EventoAuditoria;
 import com.proyecto.util.Validaciones;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import org.springframework.stereotype.Service;
+import java.math.BigDecimal; // números decimales exactos para dinero
+import java.sql.SQLException; // error que lanza la base de datos
+import java.util.ArrayList; // lista que puede crecer
+import java.util.List; // lista de elementos
+import org.springframework.stereotype.Service; // Spring: marca la capa de lógica de negocio
 
 /**
  * Reglas del cajero: consultar cuentas (RF-10), registrar depósitos y

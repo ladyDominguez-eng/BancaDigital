@@ -1,7 +1,12 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+/*
+ * QUÉ HACE: El asesor revisa y resuelve solicitudes de crédito.
+ * PATRÓN: Componente (Angular)
+ * PARA QUÉ SIRVE: agrupar lógica (.ts) y vista (.html) de una pantalla.
+ */
+import { Component, OnInit, inject, signal } from '@angular/core'; // Angular core: Component = declara un componente; OnInit = código al abrir la pantalla; inject = inyección de dependencias; signal = valor que actualiza la pantalla al cambiar
+import { DatePipe, DecimalPipe } from '@angular/common'; // Angular Common: DatePipe = formatea fechas; DecimalPipe = formatea números y montos
+import { FormsModule } from '@angular/forms'; // Angular Forms: FormsModule = formularios y [(ngModel)]
+import { Observable } from 'rxjs'; // RxJS: Observable = respuesta que llega después
 import { AsesorService, HistorialCliente } from '../../services/asesor';
 import { Solicitud } from '../../services/cliente';
 

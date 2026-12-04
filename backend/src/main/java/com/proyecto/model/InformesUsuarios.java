@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Fila del informe de usuarios por rol.
+ * PATRÓN: DTO (objeto de transferencia)
+ * PARA QUÉ SIRVE: define exactamente qué datos viajan en el JSON.
+ */
 package com.proyecto.model;
 
 public class InformesUsuarios {

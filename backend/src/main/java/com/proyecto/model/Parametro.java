@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Un parámetro configurable del sistema.
+ * PATRÓN: Modelo
+ * PARA QUÉ SIRVE: representa un dato del negocio que se pasa entre capas.
+ */
 package com.proyecto.model;
 
 public class Parametro {

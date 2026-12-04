@@ -1,3 +1,6 @@
+/*
+ * QUÉ HACE: Constantes de los estados de una cuenta.
+ */
 package com.proyecto.model;
 
 /**

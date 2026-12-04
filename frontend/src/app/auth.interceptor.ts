@@ -1,6 +1,11 @@
-import { HttpInterceptorFn } from '@angular/common/http';
-import { inject } from '@angular/core';
-import { catchError, throwError } from 'rxjs';
+/*
+ * QUÉ HACE: Agrega el token a cada petición y cierra la sesión si el servidor responde 401.
+ * PATRÓN: Interceptor
+ * PARA QUÉ SIRVE: no repetir el token en cada servicio.
+ */
+import { HttpInterceptorFn } from '@angular/common/http'; // Angular HTTP: HttpInterceptorFn = tipo de un interceptor
+import { inject } from '@angular/core'; // Angular core: inject = inyección de dependencias
+import { catchError, throwError } from 'rxjs'; // RxJS: catchError = captura errores; throwError = vuelve a lanzar el error
 import { AuthService } from './services/auth';
 
 /**

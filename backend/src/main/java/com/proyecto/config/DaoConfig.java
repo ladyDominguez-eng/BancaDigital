@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Le entrega a Spring los DAO y el publicador de auditoría para que los inyecte en los servicios.
+ * PATRÓN: Factory + Inyección de dependencias
+ * PARA QUÉ SIRVE: crear los objetos en un solo lugar y poder probar los servicios con objetos falsos.
+ */
 package com.proyecto.config;
 
 import com.proyecto.dao.ICuentaDAO;
@@ -8,8 +13,8 @@ import com.proyecto.dao.ISolicitudCreditoDAO;
 import com.proyecto.dao.ITransaccionDAO;
 import com.proyecto.dao.factory.DAOFactory;
 import com.proyecto.patterns.AuditoriaPublisher;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Bean; // Spring: objeto que Spring administra
+import org.springframework.context.annotation.Configuration; // Spring: clase de configuración
 
 /**
  * Entrega a Spring los DAO que crea la DAOFactory.

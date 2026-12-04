@@ -1,7 +1,12 @@
+/*
+ * QUÉ HACE: Transacción lista para mostrar, con cuentas y comprobante.
+ * PATRÓN: DTO (objeto de transferencia)
+ * PARA QUÉ SIRVE: define exactamente qué datos viajan en el JSON.
+ */
 package com.proyecto.model;
 
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.math.BigDecimal; // números decimales exactos para dinero
+import java.time.LocalDateTime; // fecha con hora
 
 /**
  * Una transacción lista para mostrar: ya trae los números de cuenta y el

@@ -1,8 +1,11 @@
+/*
+ * QUÉ HACE: Validaciones reutilizables: montos, usuario, contraseña, DNI, cuenta activa y saldo.
+ */
 package com.proyecto.util;
 
 import com.proyecto.model.Cuenta;
 import com.proyecto.model.EstadoCuenta;
-import java.math.BigDecimal;
+import java.math.BigDecimal; // números decimales exactos para dinero
 
 /**
  * Validaciones de negocio compartidas.

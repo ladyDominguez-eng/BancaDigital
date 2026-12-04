@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: API del administrador para listar, crear usuarios, registrar clientes y cambiar rol o estado.
+ * PATRÓN: Controlador (GRASP / MVC)
+ * PARA QUÉ SIRVE: recibe la petición HTTP y delega, así la lógica no queda mezclada con la web.
+ */
 package com.proyecto.controller;
 
 import com.proyecto.model.ClienteRegistrado;
@@ -8,18 +13,18 @@ import com.proyecto.seguridad.Sesion;
 import com.proyecto.service.RegistroClienteService;
 import com.proyecto.service.UsuarioService;
 import com.proyecto.model.CrearUsuarioRequest;
-import java.sql.SQLException;
-import org.springframework.web.bind.annotation.RequestAttribute;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PathVariable;
+import java.sql.SQLException; // error que lanza la base de datos
+import org.springframework.web.bind.annotation.RequestAttribute; // Spring Web: recibe la sesión puesta por el interceptor
+import org.springframework.web.bind.annotation.GetMapping; // Spring Web: atiende GET (leer)
+import org.springframework.web.bind.annotation.PostMapping; // Spring Web: atiende POST (crear/enviar)
+import org.springframework.web.bind.annotation.PutMapping; // Spring Web: atiende PUT (modificar)
+import org.springframework.web.bind.annotation.RequestBody; // Spring Web: lee el JSON recibido
+import org.springframework.web.bind.annotation.RequestMapping; // Spring Web: ruta base
+import org.springframework.web.bind.annotation.RestController; // Spring Web: la clase responde JSON
+import org.springframework.web.bind.annotation.PathVariable; // Spring Web: lee un dato dentro de la ruta
 
-import java.util.List;
-import java.util.Map;
+import java.util.List; // lista de elementos
+import java.util.Map; // pares clave-valor
 
 @RestController // Indica que esta clase es un controlador REST (devuelve JSON)
 @RequestMapping("/api/usuarios") // Define la ruta base para todas las peticiones de usuarios

@@ -1,8 +1,11 @@
+/*
+ * QUÉ HACE: Tabla de qué rol puede usar cada ruta de la API.
+ */
 package com.proyecto.seguridad;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.LinkedHashMap; // mapa que conserva el orden
+import java.util.Map; // pares clave-valor
+import java.util.Set; // conjunto sin repetidos
 
 /**
  * Tabla única de "qué rol puede entrar a qué ruta" (RNF-01).

@@ -1,3 +1,6 @@
+/*
+ * QUÉ HACE: Error propio para fallos de base de datos.
+ */
 package com.proyecto.util;
 
 /**

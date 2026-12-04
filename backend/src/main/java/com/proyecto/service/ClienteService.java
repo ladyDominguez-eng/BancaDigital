@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Consultas del cliente sobre sus propias cuentas, comprobando que le pertenecen.
+ * PATRÓN: Capa de servicio
+ * PARA QUÉ SIRVE: concentra las reglas del banco en un solo lugar reutilizable.
+ */
 
 package com.proyecto.service;
 
@@ -8,10 +13,10 @@ import com.proyecto.model.Cliente;
 import com.proyecto.model.Cuenta;
 import com.proyecto.model.TransaccionVista;
 
-import java.sql.SQLException;
-import java.util.List;
+import java.sql.SQLException; // error que lanza la base de datos
+import java.util.List; // lista de elementos
 
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Service; // Spring: marca la capa de lógica de negocio
 
 /**
  * Gestiona las consultas del cliente sobre sus propias cuentas

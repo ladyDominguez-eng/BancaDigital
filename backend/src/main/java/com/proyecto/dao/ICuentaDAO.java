@@ -1,8 +1,13 @@
+/*
+ * QUÉ HACE: Contrato del acceso a datos de cuentas.
+ * PATRÓN: DAO + Inversión de Dependencias (D de SOLID)
+ * PARA QUÉ SIRVE: los servicios dependen del contrato y no de la clase con SQL.
+ */
 package com.proyecto.dao;
 
 import com.proyecto.model.Cuenta;
-import java.sql.SQLException;
-import java.util.List;
+import java.sql.SQLException; // error que lanza la base de datos
+import java.util.List; // lista de elementos
 
 public interface ICuentaDAO {
     Cuenta buscarPorNumero(String numero) throws SQLException;

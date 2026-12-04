@@ -1,19 +1,24 @@
+/*
+ * QUÉ HACE: API de la bitácora de accesos, con filtros por usuario y fechas.
+ * PATRÓN: Controlador (GRASP / MVC)
+ * PARA QUÉ SIRVE: recibe la petición HTTP y delega, así la lógica no queda mezclada con la web.
+ */
 package com.proyecto.controller;
 
 import com.proyecto.dao.IBitacoraDAO;
 import com.proyecto.model.Bitacora;
 import com.proyecto.service.AuditoriaService;
 
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.format.annotation.DateTimeFormat; // Spring: convierte texto en fecha
+import org.springframework.http.ResponseEntity; // Spring Web: respuesta con código HTTP y datos
+import org.springframework.web.bind.annotation.GetMapping; // Spring Web: atiende GET (leer)
+import org.springframework.web.bind.annotation.RequestMapping; // Spring Web: ruta base
+import org.springframework.web.bind.annotation.RequestParam; // Spring Web: lee parámetros de la URL
+import org.springframework.web.bind.annotation.RestController; // Spring Web: la clase responde JSON
 
-import java.sql.SQLException;
-import java.time.LocalDate;
-import java.util.List;
+import java.sql.SQLException; // error que lanza la base de datos
+import java.time.LocalDate; // fechas sin hora
+import java.util.List; // lista de elementos
 
 /**
  * GRASP Controlador: convierte los parámetros y delega en el Service.

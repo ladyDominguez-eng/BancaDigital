@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Respuesta después de registrar un cliente.
+ * PATRÓN: DTO (objeto de transferencia)
+ * PARA QUÉ SIRVE: define exactamente qué datos viajan en el JSON.
+ */
 package com.proyecto.model;
 
 /**

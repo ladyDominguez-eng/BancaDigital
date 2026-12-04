@@ -1,6 +1,11 @@
+/*
+ * QUÉ HACE: Un registro de la bitácora de accesos.
+ * PATRÓN: Modelo
+ * PARA QUÉ SIRVE: representa un dato del negocio que se pasa entre capas.
+ */
 package com.proyecto.model;
 
-import java.time.LocalDateTime;
+import java.time.LocalDateTime; // fecha con hora
 
 public class Bitacora {
 

@@ -1,11 +1,16 @@
+/*
+ * QUÉ HACE: SQL para consultar cuentas.
+ * PATRÓN: DAO (Data Access Object)
+ * PARA QUÉ SIRVE: separa el SQL del resto, así se puede cambiar la base sin tocar las reglas.
+ */
 package com.proyecto.dao;
 
 import com.proyecto.model.*;
 import com.proyecto.dao.factory.CuentaFactory;
 import com.proyecto.util.ConexionBD;
-import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
+import java.sql.*; // JDBC: conectar y ejecutar SQL
+import java.util.ArrayList; // lista que puede crecer
+import java.util.List; // lista de elementos
 
 public class CuentaDAO implements ICuentaDAO {
 

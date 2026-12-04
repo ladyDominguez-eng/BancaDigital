@@ -1,5 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+/*
+ * QUÉ HACE: Formulario para registrar un cliente con su primera cuenta.
+ * PATRÓN: Componente (Angular)
+ * PARA QUÉ SIRVE: agrupar lógica (.ts) y vista (.html) de una pantalla.
+ */
+import { Component, inject, signal } from '@angular/core'; // Angular core: Component = declara un componente; inject = inyección de dependencias; signal = valor que actualiza la pantalla al cambiar
+import { FormsModule } from '@angular/forms'; // Angular Forms: FormsModule = formularios y [(ngModel)]
 import { ClienteRegistrado, NuevoCliente, UsuarioService } from '../../services/usuario';
 
 /**

@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Pide al DAO los datos de los informes.
+ * PATRÓN: Capa de servicio
+ * PARA QUÉ SIRVE: concentra las reglas del banco en un solo lugar reutilizable.
+ */
 package com.proyecto.service;
 
 import com.proyecto.dao.IInformesDAO;
@@ -6,8 +11,8 @@ import com.proyecto.model.InformesUsuarios;
 import com.proyecto.model.InformesCuentas;
 import com.proyecto.model.InformesTransacciones;
 
-import java.sql.SQLException;
-import java.util.List;
+import java.sql.SQLException; // error que lanza la base de datos
+import java.util.List; // lista de elementos
 
 public class InformesService {
 

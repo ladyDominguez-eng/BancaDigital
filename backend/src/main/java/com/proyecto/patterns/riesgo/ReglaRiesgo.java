@@ -1,7 +1,12 @@
+/*
+ * QUÉ HACE: Contrato de una regla para detectar operaciones sospechosas.
+ * PATRÓN: Strategy
+ * PARA QUÉ SIRVE: sumar reglas nuevas sin tocar el reporte.
+ */
 package com.proyecto.patterns.riesgo;
 
 import com.proyecto.model.TransaccionVista;
-import java.util.List;
+import java.util.List; // lista de elementos
 
 /**
  * PATRÓN: Strategy (Comportamiento) — reglas del reporte de riesgo (RF-12).

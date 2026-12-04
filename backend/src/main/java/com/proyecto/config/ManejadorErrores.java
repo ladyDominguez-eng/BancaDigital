@@ -1,16 +1,19 @@
+/*
+ * QUÉ HACE: Convierte las excepciones de toda la API en respuestas HTTP (400, 409, 500) con un mensaje.
+ */
 package com.proyecto.config;
 
 import com.proyecto.util.AccesoDatosException;
 import com.proyecto.util.TransicionInvalidaException;
-import java.sql.SQLException;
-import java.time.format.DateTimeParseException;
-import java.util.Map;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import java.sql.SQLException; // error que lanza la base de datos
+import java.time.format.DateTimeParseException; // error de fecha mal escrita
+import java.util.Map; // pares clave-valor
+import org.slf4j.Logger; // SLF4J: escribe mensajes en el log
+import org.slf4j.LoggerFactory; // SLF4J: crea el logger
+import org.springframework.http.ResponseEntity; // Spring Web: respuesta con código HTTP y datos
+import org.springframework.web.bind.annotation.ExceptionHandler; // Spring Web: atiende un tipo de error
+import org.springframework.web.bind.annotation.RestControllerAdvice; // Spring Web: manejo global de errores
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException; // Spring: parámetro con formato incorrecto
 
 /**
  * Traduce las excepciones a respuestas HTTP en un solo lugar.

@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Contrato de un estado de solicitud de crédito (evaluar, aprobar, rechazar).
+ * PATRÓN: State
+ * PARA QUÉ SIRVE: que cada estado decida qué se puede hacer, sin cadenas de if.
+ */
 package com.proyecto.patterns.estado;
 
 /**

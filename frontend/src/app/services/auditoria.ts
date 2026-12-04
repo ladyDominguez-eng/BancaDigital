@@ -1,6 +1,11 @@
-import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+/*
+ * QUÉ HACE: Peticiones de la bitácora de accesos.
+ * PATRÓN: Servicio + Inyección de dependencias
+ * PARA QUÉ SIRVE: concentrar las llamadas HTTP y reutilizarlas desde los componentes.
+ */
+import { Injectable, inject } from '@angular/core'; // Angular core: Injectable = declara un servicio; inject = inyección de dependencias
+import { HttpClient } from '@angular/common/http'; // Angular HTTP: HttpClient = hace peticiones HTTP
+import { Observable } from 'rxjs'; // RxJS: Observable = respuesta que llega después
 import { API_URL } from '../config';
 
 export interface Bitacora {

@@ -1,7 +1,12 @@
+/*
+ * QUÉ HACE: Clase base abstracta de una cuenta bancaria.
+ * PATRÓN: Polimorfismo (GRASP)
+ * PARA QUÉ SIRVE: que cada tipo de cuenta calcule su propio saldo disponible.
+ */
 package com.proyecto.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import java.math.BigDecimal;
+import com.fasterxml.jackson.annotation.JsonIgnore; // Jackson: oculta un dato en el JSON (ej. el hash)
+import java.math.BigDecimal; // números decimales exactos para dinero
 
 public abstract class Cuenta  {
     protected int id;

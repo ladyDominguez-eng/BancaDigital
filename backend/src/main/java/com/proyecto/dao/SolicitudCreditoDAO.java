@@ -1,16 +1,21 @@
+/*
+ * QUÉ HACE: SQL de las solicitudes de crédito.
+ * PATRÓN: DAO (Data Access Object)
+ * PARA QUÉ SIRVE: separa el SQL del resto, así se puede cambiar la base sin tocar las reglas.
+ */
 package com.proyecto.dao;
 
 import com.proyecto.model.SolicitudCredito;
 import com.proyecto.util.ConexionBD;
-import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Timestamp;
-import java.sql.Types;
-import java.util.ArrayList;
-import java.util.List;
+import java.math.BigDecimal; // números decimales exactos para dinero
+import java.sql.Connection; // conexión abierta con la base
+import java.sql.PreparedStatement; // consulta SQL con parámetros (evita inyección SQL)
+import java.sql.ResultSet; // filas que devuelve una consulta
+import java.sql.SQLException; // error que lanza la base de datos
+import java.sql.Timestamp; // fecha y hora para SQL
+import java.sql.Types; // tipos de dato SQL (para valores nulos)
+import java.util.ArrayList; // lista que puede crecer
+import java.util.List; // lista de elementos
 
 public class SolicitudCreditoDAO implements ISolicitudCreditoDAO {
 

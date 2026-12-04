@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Ciclo de las solicitudes de crédito: solicitar, evaluar, aprobar y rechazar.
+ * PATRÓN: State (en la solicitud) + Observer (auditoría)
+ * PARA QUÉ SIRVE: controlar qué acción permite cada estado y dejar constancia de cada una.
+ */
 package com.proyecto.service;
 
 import com.proyecto.dao.ISolicitudCreditoDAO;
@@ -10,10 +15,10 @@ import com.proyecto.patterns.EventoAuditoria;
 import com.proyecto.patterns.estado.Estados;
 import com.proyecto.util.TransicionInvalidaException;
 import com.proyecto.util.Validaciones;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.List;
-import org.springframework.stereotype.Service;
+import java.math.BigDecimal; // números decimales exactos para dinero
+import java.sql.SQLException; // error que lanza la base de datos
+import java.util.List; // lista de elementos
+import org.springframework.stereotype.Service; // Spring: marca la capa de lógica de negocio
 
 /**
  * Ciclo de vida de las solicitudes de crédito: el cliente las pide (RF-06) y

@@ -1,10 +1,15 @@
+/*
+ * QUÉ HACE: Crea una cuenta de ahorro o corriente según el texto del tipo.
+ * PATRÓN: Factory (fábrica simple)
+ * PARA QUÉ SIRVE: agregar tipos de cuenta sin modificar los DAO.
+ */
 package com.proyecto.dao.factory;
 
 import com.proyecto.model.Cuenta;
 import com.proyecto.model.CuentaAhorro;
 import com.proyecto.model.CuentaCorriente;
-import java.util.Map;
-import java.util.function.Supplier;
+import java.util.Map; // pares clave-valor
+import java.util.function.Supplier; // función que fabrica un objeto
 
 /**
  * PATRÓN: Factory (Creacional), variante "fábrica simple".

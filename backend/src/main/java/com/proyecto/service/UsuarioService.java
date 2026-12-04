@@ -1,13 +1,18 @@
+/*
+ * QUÉ HACE: Reglas de usuarios: autenticar el login (BCrypt), crear usuarios y cambiar rol o estado.
+ * PATRÓN: Capa de servicio
+ * PARA QUÉ SIRVE: concentra las reglas del banco en un solo lugar reutilizable.
+ */
 package com.proyecto.service;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import java.util.function.Consumer;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder; // Spring Security Crypto: cifra y compara contraseñas con BCrypt
+import org.springframework.beans.factory.annotation.Autowired; // Spring: inyecta dependencias automáticamente
+import org.springframework.stereotype.Service; // Spring: marca la capa de lógica de negocio
+import java.util.function.Consumer; // función que recibe un dato
 import com.proyecto.dao.IUsuarioDAO;
 import com.proyecto.model.Usuario;
 import com.proyecto.util.Validaciones;
-import java.util.List;
-import java.util.Set;
+import java.util.List; // lista de elementos
+import java.util.Set; // conjunto sin repetidos
 import com.proyecto.patterns.AuditoriaPublisher;
 import com.proyecto.patterns.EventoAuditoria;
 

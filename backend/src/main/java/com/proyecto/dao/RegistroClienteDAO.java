@@ -1,10 +1,15 @@
+/*
+ * QUÉ HACE: Guarda usuario, cliente y cuenta en una sola transacción (todo o nada).
+ * PATRÓN: DAO (Data Access Object)
+ * PARA QUÉ SIRVE: separa el SQL del resto, así se puede cambiar la base sin tocar las reglas.
+ */
 package com.proyecto.dao;
 
 import com.proyecto.util.ConexionBD;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.Connection; // conexión abierta con la base
+import java.sql.PreparedStatement; // consulta SQL con parámetros (evita inyección SQL)
+import java.sql.ResultSet; // filas que devuelve una consulta
+import java.sql.SQLException; // error que lanza la base de datos
 
 /**
  * Alta atómica de un cliente: usuario + cliente + cuenta en una transacción.

@@ -1,6 +1,11 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+/*
+ * QUÉ HACE: Solicitud y seguimiento de créditos.
+ * PATRÓN: Componente (Angular)
+ * PARA QUÉ SIRVE: agrupar lógica (.ts) y vista (.html) de una pantalla.
+ */
+import { Component, OnInit, inject, signal } from '@angular/core'; // Angular core: Component = declara un componente; OnInit = código al abrir la pantalla; inject = inyección de dependencias; signal = valor que actualiza la pantalla al cambiar
+import { DatePipe, DecimalPipe } from '@angular/common'; // Angular Common: DatePipe = formatea fechas; DecimalPipe = formatea números y montos
+import { FormsModule } from '@angular/forms'; // Angular Forms: FormsModule = formularios y [(ngModel)]
 import { ClienteService, Solicitud } from '../../services/cliente';
 
 /** RF-06: el cliente solicita un crédito y sigue el estado de sus solicitudes. */

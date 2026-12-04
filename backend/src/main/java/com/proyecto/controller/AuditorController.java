@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: API del auditor: revisar transacciones, reporte de riesgo y exportación.
+ * PATRÓN: Controlador (GRASP / MVC)
+ * PARA QUÉ SIRVE: recibe la petición HTTP y delega, así la lógica no queda mezclada con la web.
+ */
 package com.proyecto.controller;
 
 import com.proyecto.model.ArchivoExportado;
@@ -7,20 +12,20 @@ import com.proyecto.seguridad.AuthInterceptor;
 import com.proyecto.seguridad.Sesion;
 import com.proyecto.service.AuditorService;
 
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.time.LocalDate;
-import java.util.List;
+import java.math.BigDecimal; // números decimales exactos para dinero
+import java.sql.SQLException; // error que lanza la base de datos
+import java.time.LocalDate; // fechas sin hora
+import java.util.List; // lista de elementos
 
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.format.annotation.DateTimeFormat; // Spring: convierte texto en fecha
+import org.springframework.http.HttpHeaders; // Spring Web: cabeceras HTTP
+import org.springframework.http.MediaType; // Spring Web: tipo de contenido
+import org.springframework.http.ResponseEntity; // Spring Web: respuesta con código HTTP y datos
+import org.springframework.web.bind.annotation.GetMapping; // Spring Web: atiende GET (leer)
+import org.springframework.web.bind.annotation.RequestAttribute; // Spring Web: recibe la sesión puesta por el interceptor
+import org.springframework.web.bind.annotation.RequestMapping; // Spring Web: ruta base
+import org.springframework.web.bind.annotation.RequestParam; // Spring Web: lee parámetros de la URL
+import org.springframework.web.bind.annotation.RestController; // Spring Web: la clase responde JSON
 
 /**
  * GRASP Controlador del rol AUDITOR. Solo recibe y delega. Acceso permitido

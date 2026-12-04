@@ -1,11 +1,16 @@
+/*
+ * QUÉ HACE: Crea, guarda y elimina los tokens de sesión (duran 8 horas).
+ * PATRÓN: Singleton
+ * PARA QUÉ SIRVE: que exista un único registro de sesiones compartido por todo el servidor.
+ */
 package com.proyecto.seguridad;
 
-import java.security.SecureRandom;
-import java.time.Duration;
-import java.time.Instant;
-import java.util.Base64;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.security.SecureRandom; // números aleatorios seguros para el token
+import java.time.Duration; // duración (ej. 8 horas)
+import java.time.Instant; // momento exacto en el tiempo
+import java.util.Base64; // convierte bytes en texto
+import java.util.Map; // pares clave-valor
+import java.util.concurrent.ConcurrentHashMap; // mapa seguro cuando hay varios usuarios a la vez
 
 /**
  * PATRÓN: Singleton (Creacional).

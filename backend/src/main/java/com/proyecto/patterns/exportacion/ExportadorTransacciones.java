@@ -1,7 +1,12 @@
+/*
+ * QUÉ HACE: Contrato de un formato de exportación.
+ * PATRÓN: Strategy
+ * PARA QUÉ SIRVE: elegir el formato en tiempo de ejecución.
+ */
 package com.proyecto.patterns.exportacion;
 
 import com.proyecto.model.TransaccionVista;
-import java.util.List;
+import java.util.List; // lista de elementos
 
 /**
  * PATRÓN: Strategy (Comportamiento) — formatos de exportación (RF-15).

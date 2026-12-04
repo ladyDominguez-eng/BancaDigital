@@ -1,10 +1,15 @@
+/*
+ * QUÉ HACE: Maneja la conexión JDBC con PostgreSQL, la reconecta y ejecuta transacciones.
+ * PATRÓN: Singleton
+ * PARA QUÉ SIRVE: tener una única conexión compartida y un solo lugar que la configure.
+ */
 
 package com.proyecto.util;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.util.Properties;
+import java.sql.Connection; // conexión abierta con la base
+import java.sql.DriverManager; // abre la conexión JDBC
+import java.sql.SQLException; // error que lanza la base de datos
+import java.util.Properties; // propiedades de configuración
 
 /**
  * PATRÓN: Singleton (Creacional).

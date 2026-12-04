@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: API del asesor de crédito: revisar, evaluar, aprobar y rechazar solicitudes.
+ * PATRÓN: Controlador (GRASP / MVC)
+ * PARA QUÉ SIRVE: recibe la petición HTTP y delega, así la lógica no queda mezclada con la web.
+ */
 package com.proyecto.controller;
 
 import com.proyecto.model.HistorialCliente;
@@ -6,11 +11,11 @@ import com.proyecto.model.SolicitudCredito;
 import com.proyecto.seguridad.AuthInterceptor;
 import com.proyecto.seguridad.Sesion;
 import com.proyecto.service.CreditoService;
-import java.sql.SQLException;
-import java.util.List;
+import java.sql.SQLException; // error que lanza la base de datos
+import java.util.List; // lista de elementos
 
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity; // Spring Web: respuesta con código HTTP y datos
+import org.springframework.web.bind.annotation.*; // Spring Web: anotaciones para crear la API REST
 
 /**
  * GRASP Controlador del rol ASESOR (créditos). Solo recibe y delega: las

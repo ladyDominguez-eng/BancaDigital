@@ -1,6 +1,11 @@
+/*
+ * QUÉ HACE: Cuenta corriente (hereda de Cuenta); permite sobregiro.
+ * PATRÓN: Polimorfismo (GRASP)
+ * PARA QUÉ SIRVE: definir sus propias reglas de saldo.
+ */
 package com.proyecto.model;
 
-import java.math.BigDecimal;
+import java.math.BigDecimal; // números decimales exactos para dinero
 
 public class CuentaCorriente extends Cuenta  {
     private static final BigDecimal SOBREGIRO = new BigDecimal("500.00");

@@ -1,5 +1,10 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+/*
+ * QUÉ HACE: Pantalla para crear usuarios, cambiar su rol y activarlos o desactivarlos.
+ * PATRÓN: Componente (Angular)
+ * PARA QUÉ SIRVE: agrupar lógica (.ts) y vista (.html) de una pantalla.
+ */
+import { Component, OnInit, inject, signal } from '@angular/core'; // Angular core: Component = declara un componente; OnInit = código al abrir la pantalla; inject = inyección de dependencias; signal = valor que actualiza la pantalla al cambiar
+import { FormsModule } from '@angular/forms'; // Angular Forms: FormsModule = formularios y [(ngModel)]
 import { UsuarioService, Usuario } from '../../services/usuario';
 
 /**
@@ -33,10 +38,12 @@ export class Usuarios implements OnInit {
   mensaje = signal('');
   esError = signal(false);
 
+  // Al abrir la pantalla se carga la lista
   ngOnInit() {
     this.cargar();
   }
 
+  // Pide los usuarios y los guarda en la señal para repintar la tabla
   cargar() {
     this.servicio.listar().subscribe({
       next: lista => this.usuarios.set([...lista]),
@@ -44,6 +51,7 @@ export class Usuarios implements OnInit {
     });
   }
 
+  // Crea el usuario, limpia el formulario y recarga
   crear() {
     this.servicio.crear(this.nuevo.username, this.nuevo.password, this.nuevo.rol).subscribe({
       next: () => {
@@ -55,6 +63,7 @@ export class Usuarios implements OnInit {
     });
   }
 
+  // Cambia el rol y refresca
   cambiarRol(u: Usuario, rol: string) {
     this.servicio.cambiarRol(u.id, rol).subscribe({
       next: () => { this.avisar('Rol actualizado.', false); this.cargar(); },
@@ -62,6 +71,7 @@ export class Usuarios implements OnInit {
     });
   }
 
+  // Invierte el estado activo/inactivo
   cambiarEstado(u: Usuario) {
     const nuevoEstado = !u.activo;
 

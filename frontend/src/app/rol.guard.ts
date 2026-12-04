@@ -1,5 +1,10 @@
-import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+/*
+ * QUÉ HACE: Impide entrar a un panel si el rol de la sesión no corresponde.
+ * PATRÓN: Guard
+ * PARA QUÉ SIRVE: proteger las pantallas por rol.
+ */
+import { inject } from '@angular/core'; // Angular core: inject = inyección de dependencias
+import { CanActivateFn, Router } from '@angular/router'; // Angular Router: CanActivateFn = tipo de un guard; Router = navega entre pantallas
 import { AuthService } from './services/auth';
 
 /**

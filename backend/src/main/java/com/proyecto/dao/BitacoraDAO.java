@@ -1,16 +1,21 @@
+/*
+ * QUÉ HACE: SQL para guardar y consultar la bitácora de accesos.
+ * PATRÓN: DAO (Data Access Object)
+ * PARA QUÉ SIRVE: separa el SQL del resto, así se puede cambiar la base sin tocar las reglas.
+ */
 package com.proyecto.dao;
 
 import com.proyecto.model.Bitacora;
 import com.proyecto.util.ConexionBD;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import org.springframework.stereotype.Repository;
+import java.sql.Connection; // conexión abierta con la base
+import java.sql.PreparedStatement; // consulta SQL con parámetros (evita inyección SQL)
+import java.sql.ResultSet; // filas que devuelve una consulta
+import java.sql.SQLException; // error que lanza la base de datos
+import java.time.LocalDate; // fechas sin hora
+import java.util.ArrayList; // lista que puede crecer
+import java.util.List; // lista de elementos
+import org.springframework.stereotype.Repository; // Spring: marca la capa de datos
 
 @Repository
 public class BitacoraDAO implements IBitacoraDAO {

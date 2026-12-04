@@ -1,9 +1,12 @@
+/*
+ * QUÉ HACE: Lista (enum) de servicios que se pueden pagar.
+ */
 
 package com.proyecto.model;
 
 import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.List; // lista de elementos
+import java.util.Map; // pares clave-valor
 
 /**
  * Servicios que el cliente puede pagar.

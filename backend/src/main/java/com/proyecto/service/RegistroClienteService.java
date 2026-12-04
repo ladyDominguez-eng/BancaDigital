@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Registra un cliente completo (usuario, datos y primera cuenta) validando todo antes.
+ * PATRÓN: Factory + Observer
+ * PARA QUÉ SIRVE: crear el tipo de cuenta correcto y auditar el alta.
+ */
 package com.proyecto.service;
 
 import com.proyecto.dao.IRegistroClienteDAO;
@@ -10,12 +15,12 @@ import com.proyecto.model.TransaccionVista;
 import com.proyecto.patterns.AuditoriaPublisher;
 import com.proyecto.patterns.EventoAuditoria;
 import com.proyecto.util.Validaciones;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.function.Function;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.stereotype.Service;
+import java.math.BigDecimal; // números decimales exactos para dinero
+import java.sql.SQLException; // error que lanza la base de datos
+import java.util.function.Function; // función que transforma un dato
+import org.springframework.beans.factory.annotation.Autowired; // Spring: inyecta dependencias automáticamente
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder; // Spring Security Crypto: cifra y compara contraseñas con BCrypt
+import org.springframework.stereotype.Service; // Spring: marca la capa de lógica de negocio
 
 /**
  * Alta de un cliente nuevo: usuario de acceso + datos personales + primera

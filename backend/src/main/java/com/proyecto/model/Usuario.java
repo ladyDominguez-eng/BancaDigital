@@ -1,6 +1,11 @@
+/*
+ * QUÉ HACE: Usuario del sistema.
+ * PATRÓN: Modelo
+ * PARA QUÉ SIRVE: representa un dato del negocio que se pasa entre capas.
+ */
 package com.proyecto.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnore; // Jackson: oculta un dato en el JSON (ej. el hash)
 
 public class Usuario {
     private int id;

@@ -1,10 +1,15 @@
+/*
+ * QUÉ HACE: Filtro que revisa el token y el rol antes de que la petición llegue al controlador.
+ * PATRÓN: Interceptor
+ * PARA QUÉ SIRVE: aplicar la seguridad en un solo lugar para toda la API.
+ */
 package com.proyecto.seguridad;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
-import java.util.Set;
-import org.springframework.web.servlet.HandlerInterceptor;
+import jakarta.servlet.http.HttpServletRequest; // petición HTTP que llega
+import jakarta.servlet.http.HttpServletResponse; // respuesta HTTP que sale
+import java.io.IOException; // error de entrada o salida
+import java.util.Set; // conjunto sin repetidos
+import org.springframework.web.servlet.HandlerInterceptor; // Spring MVC: filtro antes del controlador
 
 /**
  * Filtro de seguridad: antes de llegar a cualquier controlador comprueba el

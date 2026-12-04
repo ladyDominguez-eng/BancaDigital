@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Puerta única para las operaciones del cliente: coordina varios servicios y la auditoría.
+ * PATRÓN: Facade (Fachada)
+ * PARA QUÉ SIRVE: que el controlador llame a un método simple sin conocer todos los pasos internos.
+ */
 package com.proyecto.service;
 
 import com.proyecto.model.Cuenta;
@@ -9,9 +14,9 @@ import com.proyecto.model.TransferenciaRequest;
 import com.proyecto.patterns.AuditoriaPublisher;
 import com.proyecto.patterns.EventoAuditoria;
 import com.proyecto.seguridad.Sesion;
-import java.sql.SQLException;
-import java.util.List;
-import org.springframework.stereotype.Service;
+import java.sql.SQLException; // error que lanza la base de datos
+import java.util.List; // lista de elementos
+import org.springframework.stereotype.Service; // Spring: marca la capa de lógica de negocio
 
 /**
  * PATRÓN: Facade (Estructural).

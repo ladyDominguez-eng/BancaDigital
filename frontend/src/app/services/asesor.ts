@@ -1,6 +1,11 @@
-import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+/*
+ * QUÉ HACE: Peticiones del asesor de crédito.
+ * PATRÓN: Servicio + Inyección de dependencias
+ * PARA QUÉ SIRVE: concentrar las llamadas HTTP y reutilizarlas desde los componentes.
+ */
+import { Injectable, inject } from '@angular/core'; // Angular core: Injectable = declara un servicio; inject = inyección de dependencias
+import { HttpClient, HttpParams } from '@angular/common/http'; // Angular HTTP: HttpClient = hace peticiones HTTP; HttpParams = parámetros de la URL
+import { Observable } from 'rxjs'; // RxJS: Observable = respuesta que llega después
 import { API_URL } from '../config';
 import { Solicitud, Transaccion } from './cliente';
 

@@ -1,7 +1,12 @@
+/*
+ * QUÉ HACE: Contrato (interfaz) del acceso a datos de usuarios.
+ * PATRÓN: DAO + Inversión de Dependencias (D de SOLID)
+ * PARA QUÉ SIRVE: los servicios dependen del contrato y no de la clase con SQL.
+ */
 package com.proyecto.dao;
 
 import com.proyecto.model.Usuario;
-import java.util.List;
+import java.util.List; // lista de elementos
 
 /**
  * Contrato de acceso a datos de la entidad Usuario.

@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Comportamiento por defecto: toda acción está prohibida.
+ * PATRÓN: State
+ * PARA QUÉ SIRVE: que cada estado solo escriba lo que sí permite.
+ */
 package com.proyecto.patterns.estado;
 
 import com.proyecto.util.TransicionInvalidaException;

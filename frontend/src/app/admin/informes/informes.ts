@@ -1,5 +1,10 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+/*
+ * QUÉ HACE: Pantalla de informes del sistema.
+ * PATRÓN: Componente (Angular)
+ * PARA QUÉ SIRVE: agrupar lógica (.ts) y vista (.html) de una pantalla.
+ */
+import { Component, OnInit, inject, signal } from '@angular/core'; // Angular core: Component = declara un componente; OnInit = código al abrir la pantalla; inject = inyección de dependencias; signal = valor que actualiza la pantalla al cambiar
+import { DecimalPipe } from '@angular/common'; // Angular Common: DecimalPipe = formatea números y montos
 import { InformesService } from '../../services/informes';
 
 @Component({

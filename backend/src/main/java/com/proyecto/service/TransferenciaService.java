@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Reglas para transferir y pagar servicios, incluido el límite diario.
+ * PATRÓN: Capa de servicio
+ * PARA QUÉ SIRVE: concentra las reglas del banco en un solo lugar reutilizable.
+ */
 package com.proyecto.service;
 
 import com.proyecto.dao.ICuentaDAO;
@@ -6,9 +11,9 @@ import com.proyecto.model.Cuenta;
 import com.proyecto.util.Validaciones;
 import com.proyecto.model.ServicioPago;
 import com.proyecto.model.TransaccionVista;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import org.springframework.stereotype.Service;
+import java.math.BigDecimal; // números decimales exactos para dinero
+import java.sql.SQLException; // error que lanza la base de datos
+import org.springframework.stereotype.Service; // Spring: marca la capa de lógica de negocio
 
 /**
  * Reglas de negocio de las operaciones del cliente que mueven dinero:

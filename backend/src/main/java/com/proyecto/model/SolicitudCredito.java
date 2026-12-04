@@ -1,12 +1,17 @@
+/*
+ * QUÉ HACE: Solicitud de crédito; delega sus acciones en el estado y calcula su cuota.
+ * PATRÓN: State (contexto) + Experto (GRASP)
+ * PARA QUÉ SIRVE: cambiar de comportamiento según el estado.
+ */
 package com.proyecto.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnore; // Jackson: oculta un dato en el JSON (ej. el hash)
 import com.proyecto.patterns.estado.EstadoSolicitud;
 import com.proyecto.patterns.estado.Estados;
-import java.math.BigDecimal;
-import java.math.MathContext;
-import java.math.RoundingMode;
-import java.time.LocalDateTime;
+import java.math.BigDecimal; // números decimales exactos para dinero
+import java.math.MathContext; // precisión de los cálculos
+import java.math.RoundingMode; // forma de redondear
+import java.time.LocalDateTime; // fecha con hora
 
 /**
  * Solicitud de crédito de un cliente.

@@ -1,6 +1,11 @@
+/*
+ * QUÉ HACE: Fila del informe de transacciones por tipo.
+ * PATRÓN: DTO (objeto de transferencia)
+ * PARA QUÉ SIRVE: define exactamente qué datos viajan en el JSON.
+ */
 package com.proyecto.model;
 
-import java.math.BigDecimal;
+import java.math.BigDecimal; // números decimales exactos para dinero
 
 public class InformesTransacciones {
 

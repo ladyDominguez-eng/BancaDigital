@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Fábrica que crea todos los DAO y los entrega como interfaces.
+ * PATRÓN: Factory
+ * PARA QUÉ SIRVE: ocultar qué clase concreta se crea; si cambia, solo se modifica aquí.
+ */
 package com.proyecto.dao.factory;
 
 import com.proyecto.dao.CuentaDAO;

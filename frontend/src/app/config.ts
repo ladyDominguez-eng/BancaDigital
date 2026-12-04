@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Dirección de la API: usa localhost en tu PC y Render en internet.
+ * PATRÓN: Configuración centralizada
+ * PARA QUÉ SIRVE: cambiar la URL en un solo archivo.
+ */
 /**
  * URL base de la API.
  *

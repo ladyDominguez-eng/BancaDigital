@@ -1,8 +1,13 @@
+/*
+ * QUÉ HACE: Genera el archivo CSV (versión normal o para Excel) protegiendo contra fórmulas maliciosas.
+ * PATRÓN: Strategy
+ * PARA QUÉ SIRVE: implementar un formato concreto.
+ */
 package com.proyecto.patterns.exportacion;
 
 import com.proyecto.model.TransaccionVista;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
+import java.nio.charset.StandardCharsets; // codificación UTF-8
+import java.util.List; // lista de elementos
 
 /**
  * Exporta a CSV. El separador es configurable, así la variante para Excel

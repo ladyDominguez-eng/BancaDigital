@@ -1,3 +1,6 @@
+/*
+ * QUÉ HACE: Error cuando se intenta una acción que el estado del crédito no permite.
+ */
 package com.proyecto.util;
 
 /**

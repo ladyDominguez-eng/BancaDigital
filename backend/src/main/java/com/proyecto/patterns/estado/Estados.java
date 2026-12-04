@@ -1,6 +1,11 @@
+/*
+ * QUÉ HACE: Convierte el texto guardado en la base en el objeto de estado.
+ * PATRÓN: Factory
+ * PARA QUÉ SIRVE: crear el estado correcto desde un solo lugar.
+ */
 package com.proyecto.patterns.estado;
 
-import java.util.List;
+import java.util.List; // lista de elementos
 
 /**
  * Fábrica de estados: convierte el nombre guardado en la base de datos en el

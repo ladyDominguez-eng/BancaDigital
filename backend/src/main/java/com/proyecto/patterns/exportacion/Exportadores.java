@@ -1,8 +1,13 @@
+/*
+ * QUÉ HACE: Lista de formatos disponibles; entrega el exportador pedido.
+ * PATRÓN: Strategy + registro
+ * PARA QUÉ SIRVE: agregar formatos añadiendo una línea.
+ */
 package com.proyecto.patterns.exportacion;
 
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.List; // lista de elementos
+import java.util.Map; // pares clave-valor
+import java.util.stream.Collectors; // agrupa resultados de un stream
 
 /**
  * Registro de las estrategias de exportación disponibles. Para ofrecer un

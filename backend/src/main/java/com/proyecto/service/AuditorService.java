@@ -1,3 +1,8 @@
+/*
+ * QUÉ HACE: Revisión de transacciones, reporte de riesgo y exportación de archivos.
+ * PATRÓN: Strategy
+ * PARA QUÉ SIRVE: intercambiar reglas de riesgo y formatos de exportación sin cambiar este servicio.
+ */
 package com.proyecto.service;
 
 import com.proyecto.dao.ITransaccionDAO;
@@ -12,15 +17,15 @@ import com.proyecto.patterns.riesgo.AlertaRiesgo;
 import com.proyecto.patterns.riesgo.MontoAltoRegla;
 import com.proyecto.patterns.riesgo.OperacionesFrecuentesRegla;
 import com.proyecto.patterns.riesgo.ReglaRiesgo;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import org.springframework.stereotype.Service;
+import java.math.BigDecimal; // números decimales exactos para dinero
+import java.sql.SQLException; // error que lanza la base de datos
+import java.time.LocalDate; // fechas sin hora
+import java.util.ArrayList; // lista que puede crecer
+import java.util.Comparator; // criterio para ordenar
+import java.util.List; // lista de elementos
+import org.springframework.stereotype.Service; // Spring: marca la capa de lógica de negocio
 
-import java.time.ZoneId;
+import java.time.ZoneId; // zona horaria
 
 
 /**

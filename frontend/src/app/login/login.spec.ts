@@ -1,18 +1,18 @@
-import { Component } from '@angular/core';
+// CORRECCIÓN: prueba actualizada; la anterior era la plantilla inicial y no coincidía con el código actual.
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http'; // cliente HTTP que usan los servicios
+import { provideHttpClientTesting } from '@angular/common/http/testing'; // evita llamadas reales al backend
+import { provideRouter } from '@angular/router'; // enrutador vacío para la prueba
+import { Login } from './login';
 
-@Component({
-  selector: 'app-login',
-  templateUrl: './login.html',
-  styleUrls: ['./login.css']
-})
-export class LoginComponent {
-  usuario: string = '';
-  clave: string = '';
-  rol: string = '';
+describe('Login', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+  });
 
-  login() {
-    alert(`Bienvenido ${this.rol} ${this.usuario} a BancaDigital`);
-  }
-}
-
-
+  it('se puede crear', () => {
+    expect(TestBed.createComponent(Login).componentInstance).toBeTruthy();
+  });
+});

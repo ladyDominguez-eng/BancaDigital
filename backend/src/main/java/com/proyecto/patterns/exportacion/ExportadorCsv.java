@@ -39,7 +39,9 @@ public class ExportadorCsv implements ExportadorTransacciones {
     public byte[] exportar(List<TransaccionVista> transacciones) {
         StringBuilder sb = new StringBuilder();
         if (conBom) {
-            sb.append('?');
+            // CORRECCIÓN: aquí había quedado un '?' porque se perdió la marca BOM al
+            // guardar el archivo. Escrita como código (U+FEFF) no se vuelve a dañar.
+            sb.append((char) 0xFEFF);
         }
         fila(sb, "id", "tipo", "monto", "fecha", "cuenta_origen", "cuenta_destino", "comprobante");
         for (TransaccionVista t : transacciones) {

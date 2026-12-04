@@ -14,10 +14,11 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  // CORRECCIÓN: la plantilla ya no muestra el título de ejemplo, solo el hueco de las rutas.
+  it('tiene el router-outlet', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, banca-web');
+    expect(compiled.querySelector('router-outlet')).toBeTruthy();
   });
 });

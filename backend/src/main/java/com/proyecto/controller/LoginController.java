@@ -24,13 +24,18 @@ import com.proyecto.seguridad.GestorSesiones;
 import com.proyecto.seguridad.Sesion;
 import com.proyecto.service.UsuarioService;
 
+// CORRECCIÓN: el archivo se llamaba loginController.java y la clase LoginController.
+// Java exige que una clase pública esté en un archivo con el mismo nombre
+// (distingue mayúsculas); por eso el proyecto no compilaba.
 @RestController
 @RequestMapping("/api")
 public class LoginController {
 
     private static final Logger log = LoggerFactory.getLogger(LoginController.class);
 
-    private static final String SUCCESS = "suc cess";
+    // CORRECCIÓN: el valor era "suc cess" (con un espacio). El frontend lee el
+    // campo "success" (services/auth.ts), así que la clave debe ser exacta.
+    private static final String SUCCESS = "success";
     private static final String ERROR = "error";
     private static final String INVALID_CREDENTIALS = "Credenciales inválidas";
     private static final String ROLE = "rol";

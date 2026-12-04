@@ -1,15 +1,18 @@
+// CORRECCIÓN: prueba actualizada; la anterior era la plantilla inicial y no coincidía con el código actual.
 import { TestBed } from '@angular/core/testing';
-import { Cajero } from './cajero';
+import { provideHttpClient } from '@angular/common/http'; // cliente HTTP que usan los servicios
+import { provideHttpClientTesting } from '@angular/common/http/testing'; // evita llamadas reales al backend
+import { provideRouter } from '@angular/router'; // enrutador vacío para la prueba
+import { CajeroService } from './cajero';
 
-describe('Cajero', () => {
-  let service: Cajero;
-
+describe('CajeroService', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Cajero);
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
   });
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+  it('se puede crear', () => {
+    expect(TestBed.inject(CajeroService)).toBeTruthy();
   });
 });
